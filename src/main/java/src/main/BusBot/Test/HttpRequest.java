@@ -5,8 +5,6 @@ import com.google.gson.GsonBuilder;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
-import org.jsoup.nodes.Node;
-import org.jsoup.nodes.TextNode;
 import org.jsoup.select.Elements;
 
 import java.net.HttpURLConnection;
@@ -21,24 +19,23 @@ public class HttpRequest {
 
     private String uri = "https://bilet.osipovichi-minsk.by/schedules";
 
-        // The parameters to include in the request
-      private   String param1 = "station_from_id=0";
-    private  String param2 = "station_to_id=0";
-    private  String param3 = "city_from_id=2";
-    private   String param4 = "city_to_id=1";
+    // The parameters to include in the request
 
-    public String getParam5() {
-        return param5;
+    public String getDate() {
+        return date;
     }
 
-    private    String param5 = "date=18.03.2023";
-    private   String param6 = "time=00:00";
-    private    String param7 = "places=1";
+    private String date = "date=2026-04-18";
+    private final String frameId = "frame_id=";
+    private String cityFromId = "city_from_id=2";
+    private final String places = "places=1";
+    private String cityToId = "city_to_id=1";
+    private final String time = "time=";
 
     String race = "" ;
-        // Build the query string
+
     public String HttpRequest(){
-        String queryString = param1 + "&" +param2 + "&" +param3 + "&" +param4 + "&" +param5 + "&" +param6 + "&" +param7;
+        String queryString = date + "&" +frameId + "&" +cityFromId + "&" +places + "&" +cityToId + "&" +time;
 
         // Append the query string to the URL
         uri += "?" + queryString;
@@ -95,31 +92,16 @@ public class HttpRequest {
 
 
         Document doc = Jsoup.parse(response.html);
-        Elements div = doc.getElementsByClass("nf-route__time");
+        Elements div = doc.getElementsByClass("nf-route__path");
         String divText = div.text();
-    //    System.out.println(div.get(1).text());
+        //    System.out.println(div.get(1).text());
 
         int i=0;
 
         for (Element element : div) {
-            for (Node child : element.childNodes()) {
-
-                if (child instanceof TextNode textNode) {
-                    if (i == 0) {
-                        race += textNode.getWholeText() + " - ";
-                    }
-                    if (i == 1) {
-                        race += textNode.getWholeText();
-                    }
-                    if (i == 2) {
-                        i = -1;
-                        race += "\n";
-                        textNode.getWholeText();
-
-                    }
-                    i++;
-                }
-            }
+            race += (element.getElementsByClass("nf-route-point__time").get(0).text() + " - " +
+                    element.getElementsByClass("nf-route-point__time").get(1).text() + " <b>" +
+                    element.getElementsByClass("nf-route-transport-seats").text() + "</b> \n");
 
         }
         con.disconnect();
