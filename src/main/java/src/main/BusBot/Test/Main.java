@@ -25,7 +25,7 @@ class Main
         String param2 = "0"; // station_to_id=
         String param3 = "2"; // city_from_id= 1- OSP 2- Minsk 3 - BOBR 4 - M5
         String param4 = "1"; // city_to_id=
-        String param5 = "18.03.2023"; // date=
+        String param5 = "18.04.2026"; // date=
         String param6 = "00:00"; // time=
         String param7 = "1"; // places=
 
